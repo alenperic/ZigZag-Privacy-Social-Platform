@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, sans-serif;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-outline {
+    @apply border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .input-field {
+    @apply block w-full rounded-lg border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden;
+  }
+  
+  .zigzag-post {
+    @apply bg-white rounded-xl border border-gray-200 p-4 hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .score-badge {
+    @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .score-high {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .score-medium {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .score-low {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .loading-spinner {
+    @apply animate-spin rounded-full h-4 w-4 border-b-2 border-primary-600;
+  }
+  
+  .verified-badge {
+    @apply inline-flex items-center justify-center w-5 h-5 bg-blue-500 rounded-full;
+  }
+  
+  .post-type-badge {
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-medium uppercase tracking-wide;
+  }
+  
+  .post-type-zigzag {
+    @apply bg-purple-100 text-purple-800;
+  }
+  
+  .post-type-image {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .post-type-video {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .post-type-blog {
+    @apply bg-orange-100 text-orange-800;
+  }
+  
+  .post-type-long-video {
+    @apply bg-red-100 text-red-800;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-sm;
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Focus styles */
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary-500;
+}
+
+/* Animation for new posts */
+@keyframes slideInPost {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post-enter {
+  animation: slideInPost 0.3s ease-out;
+}
+
+/* Markdown content styling */
+.markdown-content {
+  @apply prose prose-gray max-w-none;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  @apply font-semibold text-gray-900;
+}
+
+.markdown-content p {
+  @apply text-gray-700 leading-relaxed;
+}
+
+.markdown-content a {
+  @apply text-primary-600 hover:text-primary-800 no-underline;
+}
+
+.markdown-content code {
+  @apply bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm;
+}
+
+.markdown-content pre {
+  @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto;
+}
+
+.markdown-content blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic text-gray-600;
+}
+
+/* Video player styles */
+.video-player {
+  @apply w-full rounded-lg overflow-hidden;
+}
+
+.video-player video {
+  @apply w-full h-auto;
+}
+
+/* Image gallery styles */
+.image-gallery {
+  @apply grid gap-2;
+}
+
+.image-gallery.single {
+  @apply grid-cols-1;
+}
+
+.image-gallery.multiple {
+  @apply grid-cols-2 md:grid-cols-3;
+}
+
+.image-gallery img {
+  @apply w-full h-auto rounded-lg object-cover;
+}
+
+/* Loading states */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+.skeleton-text {
+  @apply h-4 bg-gray-200 rounded animate-pulse;
+}
+
+.skeleton-avatar {
+  @apply w-10 h-10 bg-gray-200 rounded-full animate-pulse;
+}
+
+/* Mobile-specific styles */
+@media (max-width: 640px) {
+  .zigzag-post {
+    @apply mx-2 rounded-lg;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    @apply text-sm py-2 px-3;
+  }
+}
